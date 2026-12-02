@@ -17,7 +17,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import llm
 from .agents import AGENTS, run as run_agent
@@ -249,6 +249,8 @@ class SpeechRequest(BaseModel):
 @app.post("/api/chat/speech")
 def chat_speech(req: SpeechRequest) -> dict:
     from . import elevenlabs
+    if not req.text.strip():  # a bad request, not ElevenLabs being down
+        raise HTTPException(400, "text is empty")
     try:
         return elevenlabs.speech(req.text[:600])
     except (elevenlabs.NoKey, elevenlabs.ElevenLabsError, ValueError) as e:
@@ -277,7 +279,7 @@ def props_generate(req: PropRequest) -> dict:
 
 class MotionRequest(BaseModel):
     prompt: str
-    duration: float = 5
+    duration: float = Field(5, gt=0, le=20)  # seconds; beats are at most 10 s, Kimodo is clean up to about 10 s
     seed: int = 0
 
 
@@ -286,6 +288,8 @@ class MotionRequest(BaseModel):
 @app.post("/api/motion")
 def motion_live(req: MotionRequest):
     from fastapi.responses import PlainTextResponse
+    if not req.prompt.strip():  # don't spend a GPU call on it, or cache it as library/motions/live/-<hash>.bvh
+        raise HTTPException(status_code=400, detail="prompt is empty")
     try:
         text, hit = live_motion(req.prompt, req.duration, req.seed)
     except OSError as e:

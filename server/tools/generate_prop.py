@@ -88,7 +88,7 @@ def ensure_tunnel(url: str, wait_s: float = 20) -> None:
         if _port_open(url):
             return
         time.sleep(0.5)
-    raise GenerateError(f"the GPU tunnel didn't come up on {url} (is the pod running? see docs/gpu-log.md)")
+    raise GenerateError(f"the GPU tunnel didn't come up on {url} (is the GPU box running? see gpu/tunnel.sh and gpu/serve.sh)")
 
 
 def _post(url: str, body: dict, timeout: float) -> tuple[bytes, dict]:
