@@ -1,7 +1,7 @@
 # Status (hand-off)
 
 Last updated 2026-11-08, 08:55. **Deadline: Sunday 2026-11-08, 12:00 pm.**
-A new main session should read this first, then `TASKS.md`.
+A new session should read this first, then `README.md`.
 
 ## What works
 
@@ -30,7 +30,6 @@ open http://localhost:8000               # Movie | Chat
   It **can't be stopped, only deleted**, and it bills until then. **Delete it after the demo:**
   `brev delete framed-gpu`. On the box, manage servers with `bash /opt/app/serve.sh start|stop|status`,
   and rebuild everything with `bash /opt/app/setup.sh` (copy `gpu/` to `/opt/app` first).
-  Details are in `docs/gpu-log.md`.
 - **ElevenLabs:** key in `.env` (10k free credits, capped at 8000). New scenes get a 22 s ambience loop (~440 credits);
   ElevenLabs music is off unless `ELEVENLABS_MUSIC=1`, so the procedural pads play. Cached audio in `library/audio/` is free.
 - **RunPod:** the old pod is stopped ($0/hr). Its volume `framed-models` still bills a little storage;
@@ -50,5 +49,5 @@ story-driven looks and game-style skins with outfit/build (27, 35), edit mode, f
 collision rules (31), scene audio (32, procedural; ElevenLabs when keyed), leg IK + clip-join fixes (33), natural posture planning (34),
 up to 5 cast + background NPCs (36).
 `demo/` takes were recorded after round 3 (before 33–37); re-record with **Export WebM** on the Movie page if time allows (12c).
-Left: **26 spoken dialogue** and ElevenLabs audio wait for `ELEVENLABS_API_KEY` in `.env`. Known gaps: `TASKS.md` → Found along the way.
+Left: **26 spoken dialogue** and ElevenLabs audio wait for `ELEVENLABS_API_KEY` in `.env`.
 **After the demo: `brev delete framed-gpu`** (it bills $1.66/hr until deleted).

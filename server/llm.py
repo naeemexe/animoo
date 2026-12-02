@@ -452,8 +452,6 @@ def strip_think(text: str) -> str:
 
 def _balanced(text: str, start: int) -> str | None:
     """The {...} or [...] that starts at `start`, honouring strings."""
-    open_c = text[start]
-    close_c = "}" if open_c == "{" else "]"
     depth, in_str, esc = 0, False, False
     for i in range(start, len(text)):
         c = text[i]
